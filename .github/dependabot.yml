@@ -1,18 +1,34 @@
 version: 2
+# The contract build ("/") is not updated automatically: its dependencies change
+# the wasm hash that multisig signers verify, so they are updated on purpose only.
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
   - package-ecosystem: "npm"
     directory: "/web"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      web:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "npm"
     directory: "/keeper"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      keeper:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "npm"
     directory: "/notifier"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      notifier:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
